@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MifugoHub - Authentication</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="logo-branding">
+        <h1>MifugoHub</h1>
+        <p>Your livestock, simplified.</p>
+        <p class="branding-feature">Marketplace | Learning | Doctors | Management</p>
+    </div>
+
+    <div id="login-panel" class="auth-panel active">
+        <h2>Welcome Back</h2>
+        <form id="login-form">
+            <input type="email" name="email" placeholder="Email" required>
+            
+            <div class="input-group">
+                <input type="password" id="login-password" name="password" placeholder="Password" required>
+               <span class="password-toggle" onclick="togglePasswordVisibility('login-password')">
+                    <i id="login-toggle-icon" class="fa-solid fa-eye-slash"></i>
+                </span>
+            </div>
+            
+            <button type="submit" class="cta-button">Login</button>
+        </form>
+        <p class="switch-link" onclick="showPanel('register-panel')">
+            Don't have an account? <span>Register here</span>
+        </p>
+        <p class="switch-link small" onclick="showPanel('forgot-panel')">
+            Forgot Password?
+        </p>
+    </div>
+
+    <div id="register-panel" class="auth-panel hidden">
+        <h2>Join MifugoHub</h2>
+        <form id="register-form">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="tel" name="contact" placeholder="Contact (e.g., 07XXXXXXXX)" required>
+            
+            <div class="input-group">
+                <input type="password" id="register-password" name="password" placeholder="Password" required>
+                <span class="password-toggle" onclick="togglePasswordVisibility('register-password')">
+                    <i id="register-toggle-icon" class="fa-solid fa-eye-slash"></i>
+                </span>
+            </div>
+            
+            <button type="submit" class="cta-button">Register</button>
+        </form>
+        <p class="switch-link" onclick="showPanel('login-panel')">
+            Already a member? <span>Login now</span>
+        </p>
+    </div>
+
+    <div id="forgot-panel" class="auth-panel hidden">
+        <h2>Reset Password</h2>
+        <p>Enter your email to receive a password reset link.</p>
+        <form id="forgot-form">
+            <input type="email" name="email" placeholder="Email Address" required>
+            <button type="submit" class="cta-button">Send Reset Link</button>
+        </form>
+        <p class="switch-link small" onclick="showPanel('login-panel')">
+            Back to Login
+        </p>
+    </div>
+</div>
+
+<script>
+   
+    function togglePasswordVisibility(id) {
+        const input = document.getElementById(id);
+        // Get the specific icon element by appending '-toggle-icon' to the input ID
+        const icon = document.getElementById(id + '-toggle-icon'); 
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            // REMOVE 'slash' icon class, ADD 'regular' eye icon class
+            icon.classList.remove('fa-eye-slash'); 
+            icon.classList.add('fa-eye');         
+        } else {
+            input.type = 'password';
+            // REMOVE 'regular' eye icon class, ADD 'slash' icon class
+            icon.classList.remove('fa-eye');      
+            icon.classList.add('fa-eye-slash');   
+        }
+    }
+
+    // --- Panel Switching Logic (Unchanged) ---
+    function showPanel(panelId) {
+        document.querySelectorAll('.auth-panel').forEach(panel => {
+            panel.classList.remove('active');
+            panel.classList.add('hidden');
+        });
+
+        const activePanel = document.getElementById(panelId);
+        if (activePanel) {
+            activePanel.classList.remove('hidden');
+            activePanel.classList.add('active');
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        showPanel('login-panel');
+    });
+
+    // --- API Submission Logic (Unchanged from previous step) ---
+
+    // 1. Registration Handler
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+            const response = await fetch('http://localhost:3000/api/auth/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert('Registration successful! Please log in.');
+                showPanel('login-panel');
+            } else {
+                alert('Error: ' + (result.message || 'Registration failed.'));
+            }
+        } catch (error) {
+            console.error(error);
+            alert('NETWORK ERROR: Could not connect to the server. Check if server.js is running at http://localhost:3000');
+        }
+    });
+    
+    // 2. Login Handler
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+            const response = await fetch('http://localhost:3000/api/auth/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert('Login successful! Welcome, ' + result.username);
+            } else {
+                alert('Login failed: ' + (result.message || 'Invalid credentials.'));
+            }
+        } catch (error) {
+            alert('NETWORK ERROR: Could not connect to the server. Check if server.js is running.');
+        }
+    });
+
+    // 3. Forgot Password Handler
+    document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+            await fetch('http://localhost:3000/api/auth/forgot-password', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            alert('If an account with that email exists, a password reset link has been sent.');
+            
+        } catch (error) {
+            alert('NETWORK ERROR: Could not connect to the server. Check your connection.');
+        }
+    });
+</script>
+
+</body>
+</html>

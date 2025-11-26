@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MifugoHub – Livestock Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="livestock.css">
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">MifugoHub</h2>
+    <ul>
+      <li><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+      <li class="active"><i class="fa-solid fa-cow"></i> Livestock</li>
+      <li><i class="fa-solid fa-user-doctor"></i> Doctors</li>
+      <li><i class="fa-solid fa-store"></i> Marketplace</li>
+      <li><i class="fa-solid fa-gear"></i> Settings</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main">
+
+    <div class="header">
+      <h1>Livestock Management</h1>
+      <button class="add-btn" onclick="openAddModal()">
+        <i class="fa-solid fa-circle-plus"></i> Add Animal
+      </button>
+    </div>
+
+    <!-- SEARCH + FILTER -->
+    <div class="toolbar">
+      <input type="text" placeholder="Search animal by name, tag ID..." class="search-input">
+      <select class="filter-dropdown">
+        <option value="">Filter by Type</option>
+        <option>Cow</option>
+        <option>Goat</option>
+        <option>Sheep</option>
+        <option>Poultry</option>
+      </select>
+    </div>
+
+    <!-- ANIMAL TABLE -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Animal</th>
+            <th>Tag ID</th>
+            <th>Type</th>
+            <th>Age</th>
+            <th>Health</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="animal-table-body">
+
+          <!-- Example Animal -->
+          <tr>
+            <td><strong>Daisy</strong></td>
+            <td>A102</td>
+            <td>Cow</td>
+            <td>3 yrs</td>
+            <td><span class="status good">Healthy</span></td>
+            <td>
+              <button class="view-btn" onclick="goToProfile('A102', 'Daisy', 'Cow')">View</button>
+              <button class="delete-btn">Delete</button>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- ADD ANIMAL MODAL -->
+  <div id="addAnimalModal" class="modal">
+    <div class="modal-content">
+      <h2>Add New Animal</h2>
+
+      <form id="add-animal-form">
+        <input type="text" name="name" placeholder="Animal Name" required>
+        <input type="text" name="tag" placeholder="Tag / Ear ID" required>
+
+        <select name="type" required>
+          <option value="">Select Type</option>
+          <option>Cow</option>
+          <option>Goat</option>
+          <option>Sheep</option>
+          <option>Poultry</option>
+        </select>
+
+        <input type="number" name="age" placeholder="Age (years)" required>
+
+        <select name="health" required>
+          <option>Healthy</option>
+          <option>Sick</option>
+          <option>Treated</option>
+        </select>
+
+        <button type="submit" class="cta-button">Save Animal</button>
+        <button type="button" class="cancel-button" onclick="closeAddModal()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+  function openAddModal() {
+    document.getElementById("addAnimalModal").style.display = "flex";
+  }
+
+  function closeAddModal() {
+    document.getElementById("addAnimalModal").style.display = "none";
+  }
+
+  // MOVE TO PROFILE PAGE
+  function goToProfile(tagID, name, type) {
+    window.location.href = `animal-profile.html?tag=${tagID}&name=${name}&type=${type}`;
+  }
+</script>
+
+</body>
+</html>

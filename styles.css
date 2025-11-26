@@ -1,0 +1,118 @@
+/* Base Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6; /* Light, calming background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Main Container: Split-Screen Look */
+.auth-container {
+    display: flex;
+    width: 80%; /* Adjust size as needed */
+    max-width: 1000px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: white;
+}
+
+/* Branding Column (Unique Style) */
+.logo-branding {
+    flex: 1;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6); /* Deep blue to light blue gradient */
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.logo-branding h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+.logo-branding p {
+    opacity: 0.8;
+}
+
+/* Form Panel Column */
+.auth-panel {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.5s ease-in-out;
+}
+.hidden {
+    display: none; /* Controlled by JavaScript */
+    opacity: 0;
+}
+.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Form and Input Styles */
+.auth-panel h2 {
+    color: #1e3a8a;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+.auth-panel input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-sizing: border-box; /* Crucial for padding/width */
+}
+.cta-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #3b82f6; /* Primary action color */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+.cta-button:hover {
+    background-color: #2563eb;
+}
+
+/* Switching Links Style */
+.switch-link {
+    font-size: 0.9em;
+    text-align: center;
+    margin-top: 20px;
+}
+.switch-link span {
+    color: #3b82f6;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Responsive Design for smaller screens */
+@media (max-width: 768px) {
+    .auth-container {
+        flex-direction: column;
+        width: 95%;
+        margin: 20px 0;
+    }
+    .logo-branding {
+        padding: 30px;
+        border-radius: 12px 12px 0 0;
+    }
+    .auth-panel {
+        padding: 30px;
+    }
+}

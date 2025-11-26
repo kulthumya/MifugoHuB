@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="auth-container">
+    <div class="logo-branding">
+        <h1>MifugoHub</h1>
+        <p>Your livestock, simplified.</p>
+    </div>
+
+    <div id="login-panel" class="auth-panel active">
+        <h2>Welcome Back</h2>
+        <form id="login-form">
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit" class="cta-button">Login</button>
+        </form>
+        <p class="switch-link" onclick="showPanel('register-panel')">
+            Don't have an account? <span>Register here</span>
+        </p>
+        <p class="switch-link small" onclick="showPanel('forgot-panel')">
+            Forgot Password?
+        </p>
+    </div>
+
+    <div id="register-panel" class="auth-panel hidden">
+        <h2>Join MifugoHub</h2>
+        <form id="register-form">
+            <input type="text" placeholder="Username" required>
+            <input type="email" placeholder="Email" required>
+            <input type="tel" placeholder="Contact (e.g., 07XXXXXXXX)" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit" class="cta-button">Register</button>
+        </form>
+        <p class="switch-link" onclick="showPanel('login-panel')">
+            Already a member? <span>Login now</span>
+        </p>
+    </div>
+
+    <div id="forgot-panel" class="auth-panel hidden">
+        <h2>Reset Password</h2>
+        <p>Enter your email to receive a password reset link.</p>
+        <form id="forgot-form">
+            <input type="email" placeholder="Email Address" required>
+            <button type="submit" class="cta-button">Send Reset Link</button>
+        </form>
+        <p class="switch-link small" onclick="showPanel('login-panel')">
+            Back to Login
+        </p>
+    </div>
+</div>
+</body>
+</html>
